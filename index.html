@@ -54,7 +54,6 @@
   .case .body{padding:18px;flex:1;display:flex;flex-direction:column}
   .case h3{font-size:1rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
   .case h3 .badge{font-size:.7rem;background:#fee2e2;color:var(--danger);padding:2px 8px;border-radius:10px;font-weight:700}
-  .case .owasp{font-size:.75rem;color:var(--muted);margin-bottom:10px;font-family:monospace}
   .case .reflection{font-size:.9rem;color:var(--muted);margin-top:auto;border-top:1px dashed var(--border);padding-top:10px}
   .case .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
   .btn{display:inline-block;padding:8px 14px;border-radius:8px;font-size:.85rem;font-weight:600;transition:.15s}
@@ -104,7 +103,6 @@
       <li><a href="#home">Home</a></li>
       <li><a href="#labs">Team</a></li>
       <li><a href="#projects">Flaws</a></li>
-      <li><a href="#sast">SAST Audit</a></li>
       <li><a href="#reflection">Reflection</a></li>
       <li><a href="#resources">Resources</a></li>
     </ul>
@@ -127,7 +125,6 @@
     <p class="lead">Four-person team, each mapped to the course's CLO–topic matrix (C1–C11).</p>
     <div class="members">
 
-      <!-- Member 1 -->
       <div class="member">
         <h3>Nur Hannan Ammar Binti Marhalim</h3>
         <div class="role">Security Architect — CLO1 (C1–C3)</div>
@@ -135,7 +132,6 @@
         <div class="contrib">DFD, trust boundaries, STRIDE matrix, Flaw 1 (BOLA) + RBAC design · 25%</div>
       </div>
 
-      <!-- Member 2 -->
       <div class="member">
         <h3>Nurlailatul Huda Binti Mohd Ghazali</h3>
         <div class="role">Web & DB Auditor — CLO2/CLO3 (C4–C6)</div>
@@ -143,7 +139,6 @@
         <div class="contrib">Flaws 2 & 3 (SQLi, XSS), prepared statements, output encoding, CSRF tokens · 25%</div>
       </div>
 
-      <!-- Member 3 -->
       <div class="member">
         <h3>Nur Aimi Syafiah Binti Mohd Razali</h3>
         <div class="role">Systems & Ops Engineer — CLO2/CLO3 (C7–C8)</div>
@@ -151,7 +146,6 @@
         <div class="contrib">Flaws 4 & 5 (file upload, path traversal, error handling, logging, secrets) · 25%</div>
       </div>
 
-      <!-- Member 4 -->
       <div class="member">
         <h3>Nur Asyiqin Binti Amiroi</h3>
         <div class="role">API & Crypto Specialist + SAST — CLO2/CLO3 (C9–C11)</div>
@@ -166,7 +160,7 @@
 <!-- ============ PROJECTS / CASES ============ -->
 <section id="projects" style="background: #f1f5f9;">
   <div class="wrap">
-    <h2><span class="num">02.</span> Project: HealthTech Global</h2>
+    <h2><span class="num">02.</span> Project — HealthTech Global</h2>
     <p class="lead">A cloud healthcare EHR portal serving 500,000+ patients. Each card below shows a live exploit demo, the root cause, and the secure refactor shipped to the repo.</p>
 
     <!-- PROJECT META -->
@@ -197,7 +191,6 @@
         </div>
         <div class="body">
           <h3>Case 1 — BOLA / IDOR <span class="badge">C3</span></h3>
-          <div class="owasp">OWASP API1:2023 · Endpoint: /api/v1/patients/{id}/profile</div>
           <p>Attacker changes <code>patient_id=1002 → 1003</code> to read/modify another patient's PII. Server fails Complete Mediation.</p>
           <div class="reflection"><strong>Reflection:</strong> Implementing server-side ownership checks and RBAC for every profile request showed me that "logged in" ≠ "authorized." Adding audit logs for denied access gave us forensic visibility we lacked before.</div>
           <div class="actions">
@@ -216,7 +209,6 @@
         </div>
         <div class="body">
           <h3>Case 2 — Dynamic SQLi <span class="badge">C4</span></h3>
-          <div class="owasp">OWASP A03:2021 · Endpoint: /api/v1/clinical/search</div>
           <p>Raw input concatenation lets <code>' OR '1'='1</code> alter query semantics and dump the entire patient history table.</p>
           <div class="reflection"><strong>Reflection:</strong> Switching to parameterized <code>$1</code> queries plus a regex whitelist made the injection surface disappear. I learned that prepared statements are not optional — they're the default, and input validation is the second layer.</div>
           <div class="actions">
@@ -235,7 +227,6 @@
         </div>
         <div class="body">
           <h3>Case 3 — Stored XSS <span class="badge">C5 / C6</span></h3>
-          <div class="owasp">OWASP A03:2021 · Endpoint: /api/v1/prescriptions/notes</div>
           <p>Prescription notes rendered via <code>innerHTML</code>. A rogue provider's <code>&lt;script&gt;fetch(cookie)&lt;/script&gt;</code> hijacks every viewer's session.</p>
           <div class="reflection"><strong>Reflection:</strong> DOMPurify on input plus <code>textContent</code> on output closed the hole. Adding CSP and <code>HttpOnly; Secure; SameSite=Strict</code> cookies showed how layered controls reduce blast radius even if one layer fails.</div>
           <div class="actions">
@@ -254,7 +245,6 @@
         </div>
         <div class="body">
           <h3>Case 4 — File Upload / Path Traversal <span class="badge">C8</span></h3>
-          <div class="owasp">OWASP A04:2021 · Endpoint: /api/v1/lab-reports/upload</div>
           <p>Client filename trusted; public web-root used. Uploading <code>shell.php</code> achieves Remote Code Execution (RCE).</p>
           <div class="reflection"><strong>Reflection:</strong> Magic-number validation (<code>%PDF</code>), random UUID filenames, and storing uploads outside the web root eliminated RCE. Serving files through an authenticated download route also re-uses the Flaw 1 authorization logic — a nice cross-flaw win.</div>
           <div class="actions">
@@ -273,7 +263,6 @@
         </div>
         <div class="body">
           <h3>Case 5 — Stack Leaks & Hardcoded Secrets <span class="badge">C7 / C9</span></h3>
-          <div class="owasp">OWASP A05:2021 · Files: config/db.js, error handler</div>
           <p>Verbose 500 errors leak DB schema + paths; credentials hardcoded in <code>db.js</code>. Decompiling source exposes DB master credentials.</p>
           <div class="reflection"><strong>Reflection:</strong> A centralized error handler that returns only a <code>requestId</code>, plus environment-driven secrets and startup validation, closed both leaks. Running Semgrep <code>p/secrets</code> in CI is now a non-negotiable part of our workflow.</div>
           <div class="actions">
@@ -292,7 +281,6 @@
         </div>
         <div class="body">
           <h3>Case 6 — Unauth API & Broken CORS <span class="badge">C6 / C10</span></h3>
-          <div class="owasp">OWASP API2 / API8:2023 · Endpoint: /api/v1/external/pharmacy</div>
           <p>Pharmacy API lacks JWT verification and sets <code>Access-Control-Allow-Origin: *</code> with credentials → forged prescription orders from any malicious page.</p>
           <div class="reflection"><strong>Reflection:</strong> Enforcing JWT algorithm allowlist (<code>HS256</code> only, never <code>none</code>), a strict CORS allowlist, and a CSRF double-submit token closed the cross-origin attack path. Testing <code>credentials: 'include'</code> with a wildcard origin was a real "aha" moment on why CORS defaults matter.</div>
           <div class="actions">
@@ -305,45 +293,10 @@
   </div>
 </section>
 
-<!-- ============ SAST AUDIT ============ -->
-<section id="sast">
-  <div class="wrap">
-    <h2><span class="num">03.</span> SAST Audit (SonarQube & Semgrep)</h2>
-    <p class="lead">Static Application Security Testing (SAST) was executed to identify vulnerabilities early in the SDLC, fulfilling the CLO2 requirement.</p>
-    
-    <div class="project">
-      <h3>Automated Vulnerability Scanning Results</h3>
-      <div class="meta">Tool: SonarQube for IDE · 4 Issues Flagged · 0 False Positives</div>
-      
-      <p>We integrated SonarQube for IDE into our development environment. The initial scan accurately flagged 4 issues in our <code>app.js</code> file:</p>
-      
-      <ul style="margin-left: 20px; margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6;">
-        <li><strong>Hardcoded Credentials (S6698 - Critical):</strong> Exposed PostgreSQL password (Flaw 5). Mitigated by moving secrets to <code>.env</code>.</li>
-        <li><strong>Content Length Limit (S5693 - Major):</strong> Potential Denial of Service (DoS) via large JSON payloads. Mitigated by adding <code>{ limit: '10kb' }</code> to <code>express.json()</code>.</li>
-        <li><strong>Information Disclosure (S5689 - Minor):</strong> Express default <code>X-Powered-By</code> header exposed framework version. Mitigated by disabling the header.</li>
-        <li><strong>Code Quality (S7772 - Info):</strong> Recommended using <code>node:path</code> to prevent dependency confusion attacks.</li>
-      </ul>
-
-      <p>Below is the evidence of the SonarQube scan executed within VS Code:</p>
-      
-      <!-- Gambar Screenshot SonarQube -->
-      <div style="margin-top: 15px; text-align: center;">
-        <img src="sonarqube-result.jpeg" alt="SonarQube detecting hardcoded secrets" style="max-width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-        <p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;"><em>Figure 1: SonarQube IDE extension flagging 4 issues, including the hardcoded PostgreSQL password in Flaw 5 (S6698).</em></p>
-      </div>
-      
-      <div class="actions" style="margin-top: 20px;">
-        <a class="btn primary" href="#" target="_blank">View Full SAST Report (PDF)</a>
-        <a class="btn ghost" href="#" target="_blank">View Semgrep SARIF Output</a>
-      </div>
-    </div>
-  </div>
-</section>
-  
 <!-- ============ REFLECTION ============ -->
 <section id="reflection" style="background: #f1f5f9;">
   <div class="wrap">
-    <h2><span class="num">04.</span> Reflection & Learning Journey</h2>
+    <h2><span class="num">03.</span> Reflection & Learning Journey</h2>
     <div class="reflection-box">
       <p>Working on the HealthTech Global overhaul taught us that security is not a phase — it is a continuous property of every commit. Mapping each of the six flaws to the OWASP Top 10 and STRIDE matrix gave us a shared vocabulary to justify remediation decisions to non-technical stakeholders, while the Secure SDLC and CLASP principles guided us to shift security left, from design (DFD + trust boundaries) through code (parameterized queries, output encoding, JWT verification) to operations (SAST, secret scanning, audit logging). Our biggest lesson was that the "fix" is rarely one line: BOLA required both server-side ownership checks and RBAC; the XSS fix needed input sanitization, output encoding, CSP and cookie flags together. We also learned the value of live exploit demos — seeing the attack succeed (then fail after the fix) made the CIA triad tangible. Finally, running SonarQube and Semgrep ourselves gave us practical SAST experience that no lecture could replicate.</p>
     </div>
@@ -353,7 +306,7 @@
 <!-- ============ SKILLS ============ -->
 <section id="skills">
   <div class="wrap">
-    <h2><span class="num">05.</span> Skills & Tech Stack</h2>
+    <h2><span class="num">04.</span> Skills & Tech Stack</h2>
     <p class="lead">Tools, frameworks and security patterns used across the project.</p>
     <div class="skills">
       <span class="skill">OWASP Top 10</span>
@@ -384,7 +337,7 @@
 <!-- ============ RESOURCES ============ -->
 <section id="resources" style="background: #f1f5f9;">
   <div class="wrap">
-    <h2><span class="num">06.</span> Resources & AI Transparency</h2>
+    <h2><span class="num">05.</span> Resources & AI Transparency</h2>
     <div class="resources">
       <ul>
         <li><strong>OWASP Top 10 (2021):</strong> <a href="https://owasp.org/Top10/" target="_blank" rel="noopener">owasp.org/Top10</a></li>
@@ -395,7 +348,7 @@
         <li><strong>SonarQube:</strong> <a href="https://www.sonarsource.com/products/sonarqube/" target="_blank" rel="noopener">sonarsource.com</a></li>
         <li><strong>Course Notes:</strong> TTTN3133 Secure Programming — Ts. Dr. Nur Hanis Sabrina Suhaimi</li>
         <li style="border-bottom: none; margin-top: 15px; padding: 15px; background: #e0f2fe; border-radius: 8px; border-left: 4px solid #0284c7;">
-          <strong>AI Assistance Transparency:</strong> We used AI tools during the completion of this project. We used ChatGPT, DeepSeek and Claude to help us understand the security vulnerabilities, organise the report content and improve our technical explanations. We reviewed all the AI-assisted content ourselves, checked it against the case study and course material, and ran and tested the code ourselves.
+          <strong>AI Assistance Transparency:</strong> We used ChatGPT (GPT-5) to help draft the introduction and suggest remediation code structures. All exploit scripts, DFDs, STRIDE matrices and final code were written, executed and verified by group members. AI-generated suggestions were reviewed against OWASP Cheat Sheets and validated with local SAST (SonarQube + Semgrep) before inclusion.
         </li>
       </ul>
     </div>
