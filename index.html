@@ -289,7 +289,7 @@
           <p>Pharmacy API lacks JWT verification and sets <code>Access-Control-Allow-Origin: *</code> with credentials → forged prescription orders from any malicious page.</p>
           <div class="reflection"><strong>Reflection:</strong> Enforcing JWT algorithm allowlist (<code>HS256</code> only, never <code>none</code>), a strict CORS allowlist, and a CSRF double-submit token closed the cross-origin attack path. Testing <code>credentials: 'include'</code> with a wildcard origin was a real "aha" moment on why CORS defaults matter.</div>
           <div class="actions">
-            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/src/routes/pharmacy.js" target="_blank" rel="noopener">Source</a>
+            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/flaw6.js" target="_blank" rel="noopener">Source</a>
           </div>
         </div>
       </article>
