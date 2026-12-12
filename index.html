@@ -203,7 +203,7 @@
           <p>Attacker changes <code>patient_id=1002 → 1003</code> to read/modify another patient's PII. Server fails Complete Mediation.</p>
           <div class="reflection"><strong>Reflection:</strong> Implementing server-side ownership checks and RBAC for every profile request showed me that "logged in" ≠ "authorized." Adding audit logs for denied access gave us forensic visibility we lacked before.</div>
           <div class="actions">
-            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/src/routes/patients.js" target="_blank" rel="noopener">Source</a>
+            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/flaw1.js" target="_blank" rel="noopener">Source</a>
             <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/exploit-demos/bola.py" target="_blank" rel="noopener">PoC</a>
           </div>
         </div>
