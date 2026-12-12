@@ -297,8 +297,22 @@
   <div class="wrap">
     <h2><span class="num">03.</span> Reflection & Learning Journey</h2>
     <div class="reflection-box">
-      <p>Working on the HealthTech Global overhaul taught us that security is not a phase — it is a continuous property of every commit. Mapping each of the six flaws to the OWASP Top 10 and STRIDE matrix gave us a shared vocabulary to justify remediation decisions to non-technical stakeholders, while the Secure SDLC and CLASP principles guided us to shift security left, from design (DFD + trust boundaries) through code (parameterized queries, output encoding, JWT verification) to operations (SAST, secret scanning, audit logging). Our biggest lesson was that the "fix" is rarely one line: BOLA required both server-side ownership checks and RBAC; the XSS fix needed input sanitization, output encoding, CSP and cookie flags together. We also learned the value of live exploit demos — seeing the attack succeed (then fail after the fix) made the CIA triad tangible. Finally, running SonarQube and Semgrep ourselves gave us practical SAST experience that no lecture could replicate.</p>
-    </div>
+  <p style="margin-bottom: 15px;">
+    Working on the HealthTech Global overhaul taught us that <strong>security is not a phase — it is a continuous property of every commit</strong>. Mapping each of the six flaws to the OWASP Top 10 and STRIDE matrix gave us a shared vocabulary to justify remediation decisions to non-technical stakeholders.
+  </p>
+  
+  <p style="margin-bottom: 15px;">
+    The Secure SDLC and CLASP principles guided us to shift security left: from <em>design</em> (DFD + trust boundaries), through <em>code</em> (parameterized queries, output encoding, JWT verification), to <em>operations</em> (SAST, secret scanning, audit logging).
+  </p>
+
+  <p style="margin-bottom: 15px;">
+    Our biggest lesson was that the <strong>"fix" is rarely one line</strong>. BOLA required both server-side ownership checks and RBAC, while the XSS fix needed input sanitization, output encoding, CSP, and cookie flags working together. We also learned the value of live exploit demos — seeing the attack succeed (then fail after the fix) made the CIA triad tangible.
+  </p>
+  
+  <p>
+    Finally, running SonarQube and Semgrep ourselves gave us practical SAST experience that no lecture could replicate.
+  </p>
+</div>
   </div>
 </section>
 
