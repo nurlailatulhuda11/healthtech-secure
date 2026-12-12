@@ -316,42 +316,33 @@
 <!-- ============ SAST AUDIT ============ -->
 <section id="sast">
   <div class="wrap">
-    <h2><span class="num">03.</span> SAST Audit (SonarQube for IDE)</h2>
-    <p class="lead">Static Application Security Testing (SAST) was executed across our Node.js/Express codebase using SonarQube for IDE (VS Code) to detect security hotspots early in the SDLC and verify remediation.</p>
+    <h2><span class="num">03.</span> SAST Audit (SonarQube & Semgrep)</h2>
+    <p class="lead">Static Application Security Testing (SAST) was executed to identify vulnerabilities early in the SDLC, fulfilling the CLO2 requirement.</p>
     
     <div class="project">
-      <h3>Iterative SAST Scan &amp; Remediation Results</h3>
-      <div class="meta">Tool: SonarQube for IDE (VS Code) · Baseline: 2 Hotspots · Intermediate: 3 Issues · Final Verified: 0 Issues</div>
+      <h3>Automated Vulnerability Scanning Results</h3>
+      <div class="meta">Tool: SonarQube for IDE · 4 Issues Flagged · 0 False Positives</div>
       
-      <p>We ran a three-stage static analysis workflow across our vulnerable, intermediate, and hardened server files:</p>
+      <p>We integrated SonarQube for IDE into our development environment. The initial scan accurately flagged 4 issues in our <code>app.js</code> file:</p>
       
       <ul style="margin-left: 20px; margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6;">
-        <li><strong>Information Exposure (<code>javascript:S5689</code> — Line 6):</strong> Express implicitly disclosed framework version details via the default <code>X-Powered-By</code> header (Flaw 5). Mitigated via <code>app.disable('x-powered-by')</code> and <code>helmet()</code>.</li>
-        <li><strong>Unrestricted File Upload / DoS (<code>javascript:S5693</code> — Line 70 / 139):</strong> Multer upload lacked content-length and file-count limits (Flaw 4). Mitigated using <code>limits: { fileSize: 5 * 1024 * 1024, files: 1 }</code> and magic-byte validation.</li>
-        <li><strong>Weak Pseudorandom Generator &amp; Code Quality (<code>javascript:S2245</code> &amp; <code>javascript:S6582</code>):</strong> Flagged during intermediate integration (<code>Math.random()</code> for error IDs and non-optional chaining in JWT parsing). Mitigated via <code>crypto.randomInt(1000, 9999)</code> and <code>authHeader?.split(' ')[1]</code>.</li>
+        <li><strong>Hardcoded Credentials (S6698 - Critical):</strong> Exposed PostgreSQL password (Flaw 5). Mitigated by moving secrets to <code>.env</code>.</li>
+        <li><strong>Content Length Limit (S5693 - Major):</strong> Potential Denial of Service (DoS) via large JSON payloads. Mitigated by adding <code>{ limit: '10kb' }</code> to <code>express.json()</code>.</li>
+        <li><strong>Information Disclosure (S5689 - Minor):</strong> Express default <code>X-Powered-By</code> header exposed framework version. Mitigated by disabling the header.</li>
+        <li><strong>Code Quality (S7772 - Info):</strong> Recommended using <code>node:path</code> to prevent dependency confusion attacks.</li>
       </ul>
 
-      <!-- 1. BEFORE FIX -->
-      <div style="margin-top: 24px; text-align: center;">
-        <img src="sast-before-fix.png" alt="SonarQube scan on before-fix.js detecting 2 security hotspots" style="max-width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-        <p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;"><em>Figure 1 (Before Fix): SonarQube scan on <code>before-fix.js</code> flagging 2 security hotspots (<code>S5689</code> and <code>S5693</code>).</em></p>
-      </div>
-
-      <!-- 2. INTERMEDIATE SCAN -->
-      <div style="margin-top: 28px; text-align: center;">
-        <img src="sast-intermediate.jpg" alt="SonarQube scan on combined codebase detecting 3 issues" style="max-width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-        <p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;"><em>Figure 2 (Intermediate Integration Scan): SonarQube flagging 3 issues (<code>S5693</code>, <code>S6582</code>, and <code>S2245</code>) in <code>server-vulnerable.js</code> prior to final hardening.</em></p>
-      </div>
-
-      <!-- 3. AFTER FIX -->
-      <div style="margin-top: 28px; text-align: center;">
-        <img src="sast-after-fix.png" alt="SonarQube verification scan on server-secure.js showing 0 issues" style="max-width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-        <p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;"><em>Figure 3 (After Fix — Verified Clean): SonarQube verification scan on <code>server-secure.js</code> confirming 0 remaining issues.</em></p>
+      <p>Below is the evidence of the SonarQube scan executed within VS Code:</p>
+      
+      <!-- Gambar Screenshot SonarQube -->
+      <div style="margin-top: 15px; text-align: center;">
+        <img src="sonarqube-result.jpeg" alt="SonarQube detecting hardcoded secrets" style="max-width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;"><em>Figure 1: SonarQube IDE extension flagging 4 issues, including the hardcoded PostgreSQL password in Flaw 5 (S6698).</em></p>
       </div>
       
-      <div class="actions" style="margin-top: 24px;">
-        <a class="btn primary" href="laporan-tttn3133-group9.pdf" download>📄 Download Full SAST &amp; Audit Report (PDF)</a>
-        <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure" target="_blank" rel="noopener">View Hardened Source on GitHub</a>
+      <div class="actions" style="margin-top: 20px;">
+        <a class="btn primary" href="#" target="_blank">View Full SAST Report (PDF)</a>
+        <a class="btn ghost" href="#" target="_blank">View Semgrep SARIF Output</a>
       </div>
     </div>
   </div>
