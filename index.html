@@ -325,11 +325,6 @@
       
       <p>We ran a three-stage static analysis workflow across our vulnerable, intermediate, and hardened server files:</p>
       
-      <ul style="margin-left: 20px; margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6;">
-        <li><strong>Information Exposure (<code>javascript:S5689</code> — Line 6):</strong> Express implicitly disclosed framework version details via the default <code>X-Powered-By</code> header (Flaw 5). Mitigated via <code>app.disable('x-powered-by')</code> and <code>helmet()</code>.</li>
-        <li><strong>Unrestricted File Upload / DoS (<code>javascript:S5693</code> — Line 70 / 139):</strong> Multer upload lacked content-length and file-count limits (Flaw 4). Mitigated using <code>limits: { fileSize: 5 * 1024 * 1024, files: 1 }</code> and magic-byte validation.</li>
-        <li><strong>Weak Pseudorandom Generator &amp; Code Quality (<code>javascript:S2245</code> &amp; <code>javascript:S6582</code>):</strong> Flagged during intermediate integration (<code>Math.random()</code> for error IDs and non-optional chaining in JWT parsing). Mitigated via <code>crypto.randomInt(1000, 9999)</code> and <code>authHeader?.split(' ')[1]</code>.</li>
-      </ul>
 
       <!-- 1. BEFORE FIX -->
       <div style="margin-top: 24px; text-align: center;">
