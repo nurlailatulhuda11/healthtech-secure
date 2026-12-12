@@ -284,6 +284,7 @@
           <p>Verbose 500 errors leak DB schema + paths; credentials hardcoded in <code>db.js</code>. Decompiling source exposes DB master credentials.</p>
           <div class="reflection"><strong>Reflection:</strong> A centralized error handler that returns only a <code>requestId</code>, plus environment-driven secrets and startup validation, closed both leaks. Running Semgrep <code>p/secrets</code> in CI is now a non-negotiable part of our workflow.</div>
           <div class="actions">
+            <a href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/flaw4-5-secure/flaw4_5_secure.js" target="_blank" class="button-class">Source</a>
             <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/src/middleware/errorHandler.js" target="_blank" rel="noopener">Source</a>
             <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/docs/sast-report/semgrep.sarif" target="_blank" rel="noopener">SAST Report</a>
           </div>
