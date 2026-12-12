@@ -113,7 +113,6 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="home">
-   
   <h1>HealthTech Global Telehealth Platform Overhaul</h1>
   <p>A secure cloud EHR re-engineering project — auditing six exploitable flaws and shipping production-grade fixes across the Node.js/Express + PostgreSQL stack.</p>
   <span class="tag">TTTN3133 Secure Programming · Group 9 · UKM</span>
@@ -181,7 +180,6 @@
       
       <div class="actions">
         <a class="btn primary" href="https://github.com/nurlailatulhuda11/healthtech-secure" target="_blank" rel="noopener">View on GitHub</a>
-        <a class="btn ghost" href="https://www.youtube.com/embed/REPLACE_FULL_DEMO_ID" target="_blank" rel="noopener">▶ Full Demo Video</a>
         <a class="btn ghost" href="laporan-tttn3133-group9.pdf" download>📄 Download Full Report (PDF)</a>
       </div>
     </div>
@@ -204,7 +202,6 @@
           <div class="reflection"><strong>Reflection:</strong> Implementing server-side ownership checks and RBAC for every profile request showed me that "logged in" ≠ "authorized." Adding audit logs for denied access gave us forensic visibility we lacked before.</div>
           <div class="actions">
             <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/flaw1.js" target="_blank" rel="noopener">Source</a>
-            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/exploit-demos/bola.py" target="_blank" rel="noopener">PoC</a>
           </div>
         </div>
       </article>
@@ -224,7 +221,6 @@
           <div class="reflection"><strong>Reflection:</strong> Switching to parameterized <code>$1</code> queries plus a regex whitelist made the injection surface disappear. I learned that prepared statements are not optional — they're the default, and input validation is the second layer.</div>
           <div class="actions">
             <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/flaw2.js" target="_blank" rel="noopener">Source</a>
-            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/exploit-demos/sqli.py" target="_blank" rel="noopener">PoC</a>
           </div>
         </div>
       </article>
@@ -244,12 +240,11 @@
           <div class="reflection"><strong>Reflection:</strong> DOMPurify on input plus <code>textContent</code> on output closed the hole. Adding CSP and <code>HttpOnly; Secure; SameSite=Strict</code> cookies showed how layered controls reduce blast radius even if one layer fails.</div>
           <div class="actions">
             <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/flaw3.js" target="_blank" rel="noopener">Source</a>
-            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/exploit-demos/xss.html" target="_blank" rel="noopener">PoC</a>
           </div>
         </div>
       </article>
 
-                 <!-- CASE 4 -->
+      <!-- CASE 4 -->
       <article class="case">
         <div class="video">
           <iframe src="https://www.youtube.com/embed/c8_xnfBo5gI"
@@ -302,7 +297,6 @@
           <div class="reflection"><strong>Reflection:</strong> Enforcing JWT algorithm allowlist (<code>HS256</code> only, never <code>none</code>), a strict CORS allowlist, and a CSRF double-submit token closed the cross-origin attack path. Testing <code>credentials: 'include'</code> with a wildcard origin was a real "aha" moment on why CORS defaults matter.</div>
           <div class="actions">
             <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/src/routes/pharmacy.js" target="_blank" rel="noopener">Source</a>
-            <a class="btn ghost" href="https://github.com/nurlailatulhuda11/healthtech-secure/blob/main/exploit-demos/pharmacy_csrf.html" target="_blank" rel="noopener">PoC</a>
           </div>
         </div>
       </article>
